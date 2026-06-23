@@ -1,0 +1,27 @@
+version: '3.1'
+
+services:
+  sports-center-mysql:
+    image: mysql:8.0
+    restart: always
+    container_name: sports-center-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password@123
+      MYSQL_DATABASE: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./data.sql:/docker-entrypoint-initdb.d/data.sql
+      - sports-center-mysql-data:/var/lib/mysql
+
+  sports-center-redis:
+    image: redis:latest
+    container_name: sports-center-redis-container
+    ports:
+      - "6379:6379"
+    volumes:
+      - sports-center-redis-data:/data
+
+volumes:
+  sports-center-redis-data:
+  sports-center-mysql-data:
